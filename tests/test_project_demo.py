@@ -18,11 +18,13 @@ def test_report_counts_categories_and_writes_artifacts(tmp_path: Path) -> None:
     assert summary["total"] == 3
     assert summary["unique_items"] == 3
     assert summary["categories"] == {"A": 2, "B": 1}
-    assert json.loads((output / "summary.json").read_text(encoding="utf-8"))["total"] == 3
-    assert "A: one" in (output / "report.md").read_text(encoding="utf-8")
-    assert json.loads((output / "manifest.json").read_text(encoding="utf-8"))["project"] == (
-        "ai-engineering-catalog-analyzer"
+    assert (
+        json.loads((output / "summary.json").read_text(encoding="utf-8"))["total"] == 3
     )
+    assert "A: one" in (output / "report.md").read_text(encoding="utf-8")
+    assert json.loads((output / "manifest.json").read_text(encoding="utf-8"))[
+        "project"
+    ] == ("ai-engineering-catalog-analyzer")
 
 
 def test_rejects_empty_required_field(tmp_path: Path) -> None:

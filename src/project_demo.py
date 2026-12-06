@@ -6,7 +6,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-
 REQUIRED_COLUMNS = {"category", "item"}
 
 
@@ -54,7 +53,9 @@ def make_report(source: Path, output: Path) -> dict:
         "## Записи по категориям",
         "",
     ]
-    rows += [f"- **{category}**: {count}" for category, count in sorted(counters.items())]
+    rows += [
+        f"- **{category}**: {count}" for category, count in sorted(counters.items())
+    ]
     rows += ["", "## Полный каталог", ""]
     rows += [f"- {row['category']}: {row['item']}" for row in summary["items"]]
     (output / "report.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
@@ -71,13 +72,17 @@ def make_report(source: Path, output: Path) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Анализ каталога AI Engineering из CSV")
+    parser = argparse.ArgumentParser(
+        description="Анализ каталога AI Engineering из CSV"
+    )
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     summary = make_report(args.input, args.output)
     print(f"Обработано записей: {summary['total']}")
-    print(f"Категорий: {len(summary['categories'])}; уникальных элементов: {summary['unique_items']}")
+    print(
+        f"Категорий: {len(summary['categories'])}; уникальных элементов: {summary['unique_items']}"
+    )
 
 
 if __name__ == "__main__":
