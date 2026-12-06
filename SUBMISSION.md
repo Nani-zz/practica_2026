@@ -10,7 +10,7 @@
 
 ## Quality CI — проверка качества
 
-- **Workflow:** `.gitverse/workflows/01-quality.yaml`
+- **Workflow:** `.github`
 - **Ссылка на успешный запуск:** Будет указана после успешного запуска в GitVerse
 - **Проверки:** Ruff lint, Ruff format, pytest, гигиена отслеживаемых файлов, заполнение декларации моделей.
 - **Диагностика:** журнал workflow и артефакт `quality-report` (reports/quality.json).
@@ -18,7 +18,7 @@
 
 ## Project CI — полезное действие
 
-- **Workflow:** `.gitverse/workflows/02-project.yaml`
+- **Workflow:** `.github`
 - **Запуск и вход:** ручной запуск; `data/sample.csv`.
 - **Полезная работа:** анализ CSV и формирование отчета/JSON; второй job скачивает артефакт и проверяет манифест.
 - **Ссылка на успешный запуск:** Будет указана после успешного запуска в GitVerse

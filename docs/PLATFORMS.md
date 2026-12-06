@@ -4,7 +4,7 @@
 
 | | GitVerse | GitHub |
 |---|---|---|
-| Где лежат workflow | `.gitverse/workflows/` | `.github/workflows/` |
+| Где лежат workflow | `../.github` | `.github/workflows/` |
 | Где смотреть запуски | Вкладка CI/CD | Вкладка Actions |
 | Ручной запуск | `workflow_dispatch` | `workflow_dispatch` |
 | Автоматический запуск Quality | Например, `push` | Например, `push`, `pull_request` |
@@ -17,7 +17,7 @@
 
 1. Создайте fork исходного репозитория.
 2. Включите CI/CD в настройках, если требуется.
-3. Самостоятельно создайте два workflow в `.gitverse/workflows/`.
+3. Самостоятельно создайте два workflow в `../.github`.
 4. Убедитесь, что они действительно запускаются и видны преподавателю.
 
 Документация: [быстрый старт](https://gitverse.ru/docs/cicd/quick-start/), [синтаксис](https://gitverse.ru/docs/cicd/docs/workflow/), [артефакты](https://gitverse.ru/docs/cicd/manuals/artifacts/).

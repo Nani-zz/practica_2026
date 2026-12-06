@@ -1,6 +1,6 @@
 # Практические замечания по GitVerse
 
-- Workflow хранятся в `.gitverse/workflows/`.
+- Workflow хранятся в `../.github`.
 - У каждого workflow собственный `on:` и набор `jobs:`.
 - Для облачного раннера используем `runs-on: ubuntu-latest`.
 - Получение кода: `actions/checkout@v4`.
